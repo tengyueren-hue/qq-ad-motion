@@ -971,13 +971,15 @@ function whiteCard(c,a,sec,mode,age,artProgress=1,copyAlpha=1){
  cross(c,386,16,dark)
  if(z)element(c,a,z)
 }
+// The avatar settles on the upload button's resting centerline.
+const albumPlusY=lift=>779-30.82*lift
 function plus(c,lift){
- const yy=779-30.82*lift
+ const yy=albumPlusY(lift)
  layer(c,()=>{shade(c,11,6,'#00000020');box(c,349,yy-30,60,60,30,'#009aff')})
  box(c,378,yy-10.4,2,20.8,0,'white');box(c,368.6,yy-1,20.8,2,0,'white')
 }
 function dockPoint(scene){
- return {x:47,y:scene==='album'?645:scene==='flash'?630:708}
+ return {x:47,y:scene==='album'?albumPlusY(0):scene==='flash'?630:708}
 }
 function banner(c,scene,mode,a,ms,o,hits){
  let y=scene==='flash'?721:808
@@ -986,7 +988,7 @@ function banner(c,scene,mode,a,ms,o,hits){
  const dock=mode==='dock'&&valid&&o.room!==false&&!o.reduced&&a.id!=='custom'
  const folded=dock?sm((age-5000)/530):0
  const lift=o.closed||o.ad===false?0:out(ms/340)*(dock?1-folded:1-unit((age-5000)/300)**2)
- if(scene==='album'){box(c,320,725,108,118,0,'white');const move=flat?lift*(1-14/30.82):lift;plus(c,move);hits.push(['post',349,749-30.82*move,60,60])}
+ if(scene==='album'){box(c,320,725,108,118,0,'white');const move=flat?lift*(1-14/30.82):lift;plus(c,move);hits.push(['post',349,albumPlusY(move)-30,60,60])}
  if(o.closed||o.ad===false||(!lift&&!folded))return
  const yy=y+((age<5000||!dock)?(1-lift)*155:0)
  if(flat)return FlatBanner.show(c,scene,mode,a,age,lift,yy,hits)
@@ -5568,7 +5570,7 @@ function refresh(){
  if(screen5.height!==h)screen5.height=h
  opts.blocks=false;opts.pauseBadge=shortPage()&&!play
  hits=draw(z?large:screen5,scene,mode,ad,t,opts)
- srcY=scene==='flash'?554:scene==='album'&&mode==='dock'?553:609
+ srcY=scene==='flash'?554:609
  if(z)ctx.drawImage(large,0,srcY*2,856,634,0,0,856,634)
  $('seek').value=t;$('seek').style.setProperty('--u',100*t/end+'%')
  $('time').textContent=(t/1000).toFixed(1)+' / '+(end/1000).toFixed(1)+'s'
